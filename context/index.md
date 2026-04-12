@@ -1,13 +1,28 @@
 # Context Index
 
-> Auto-maintained index of all context entries. Updated on each push via GitHub Actions.
-
-## Recent Entries
-
-_No entries yet. As OpenClaw adds context, this index will be automatically rebuilt._
+> Auto-rebuilt on 2026-04-12 20:15 UTC
+> Updated automatically via GitHub Actions on every push.
 
 ## Sessions
-<!-- Auto-populated by sync_index.py -->
+
+- **[Initial knowledge base setup](context/sessions/2026-04-12_initial-setup.md)** — 2026-04-12 (source: perplexity)
 
 ## Decisions
-<!-- Auto-populated by sync_index.py -->
+
+_No entries yet._
+
+## Research
+
+_No entries yet._
+
+## Reports
+
+_No entries yet._
+
+## Leads
+
+_No entries yet._
+
+
+---
+_Total entries: 1_
