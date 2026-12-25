@@ -52,22 +52,21 @@ def scan_section(name: str, directory: Path) -> list[str]:
         return []
 
     entries = []
-    for f in sorted(directory.glob("*.md"), reverse=True):
-        if f.name == ".gitkeep":
-            continue
+    # Links use repo-root paths with a leading "/" so they resolve on GitHub
+    # and still show the full path agents use to open files.
+    for f in sorted(directory.rglob("*.md"), reverse=True):
         fm = parse_frontmatter(f)
         date = fm.get("date", "unknown")
         summary = fm.get("summary", f.stem)
         source = fm.get("source", "unknown")
-        rel_path = f.relative_to(REPO_ROOT)
-        entries.append(f"- **[{summary}]({rel_path})** — {date} (source: {source})")
+        rel_path = f.relative_to(REPO_ROOT).as_posix()
+        entries.append(f"- **[{summary}](/{rel_path})** — {date} (source: {source})")
 
-    # Also pick up JSON files (leads, etc.)
-    for f in sorted(directory.glob("*.json"), reverse=True):
-        if f.name == ".gitkeep":
-            continue
-        rel_path = f.relative_to(REPO_ROOT)
-        entries.append(f"- **[{f.stem}]({rel_path})** — JSON data file")
+    # Also pick up structured data files (leads, etc.)
+    for ext, label in (("json", "JSON"), ("csv", "CSV")):
+        for f in sorted(directory.rglob(f"*.{ext}"), reverse=True):
+            rel_path = f.relative_to(REPO_ROOT).as_posix()
+            entries.append(f"- **[{f.stem}](/{rel_path})** — {label} data file")
 
     return entries
 

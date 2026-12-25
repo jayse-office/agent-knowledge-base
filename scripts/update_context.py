@@ -18,7 +18,9 @@ import sys
 import json
 import base64
 import argparse
+import re
 from datetime import datetime
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
@@ -38,7 +40,9 @@ TYPE_PATHS = {
 
 
 def slugify(text: str) -> str:
-    return "-".join(text.lower().split())[:50]
+    """Lowercase, keep only a-z and 0-9, join with hyphens (safe for paths and URLs)."""
+    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50].rstrip("-")
+    return slug or "entry"
 
 
 def build_frontmatter(title: str, entry_type: str, tags: list[str] | None = None) -> str:
@@ -54,7 +58,7 @@ summary: {title}
 
 def push_file(path: str, content: str, message: str) -> dict:
     """Create or update a file in the repo via GitHub API."""
-    url = f"{API_BASE}/{path}"
+    url = f"{API_BASE}/{quote(path, safe='/')}"
     headers = {
         "Authorization": f"Bearer {TOKEN}",
         "Accept": "application/vnd.github.v3+json",
